@@ -1,0 +1,6 @@
+section nav{
+    background-color: aquamarine;
+    padding: 30px 100px;
+    display: flex;
+    justify-content: space-between;
+}

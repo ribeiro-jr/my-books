@@ -1,0 +1,12 @@
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+import { isAuth } from '../functions/is-auth';
+import { map } from 'rxjs';
+
+export const authGuard: CanActivateFn = (route, state) => {
+  const isAuth$ = isAuth()
+  const router = inject(Router)
+  return isAuth$.pipe(
+    map(isAuth => isAuth || router.createUrlTree(['/login']))
+  );
+};

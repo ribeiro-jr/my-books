@@ -1,0 +1,9 @@
+.title {
+    text-align: center;
+}
+
+.owner {
+    font-style: italic;
+    font-weight: 100;
+    color: blue;
+}

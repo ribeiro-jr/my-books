@@ -1,0 +1,16 @@
+<h1 class="title">Livros de JS</h1>
+
+<section class="filters">
+    <button (click)="filter()">show all</button>
+    <button (click)="filter('true')">read ✅</button>
+    <button (click)="filter('false')">not read ❌</button>
+</section>
+<section class="container">
+    <div class="book" *ngFor="let book of (books | async)">
+        <a [routerLink]="['/books', 'details', book.id]">{{ book.title}}</a>
+        <p>{{ book.author}}</p>
+        <img src="livros/{{book.imageUrl}}" alt="{{book.title}}">
+        <span>Already read: {{book.alreadyRead ? '✅' : '❌' }} </span>
+        <button (click)="deleteBook(book.id)">delete book</button>
+    </div>
+</section>
